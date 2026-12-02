@@ -1,7 +1,7 @@
 --- 
 title: "LexOPS Walkthrough"
 author: "Jack E. Taylor"
-date: "2026-10-22"
+date: "2026-12-02"
 site: bookdown::bookdown_site
 documentclass: book
 bibliography: [book.bib, packages.bib]

@@ -22,12 +22,11 @@ You can find the latest version of R here: [https://cloud.r-project.org/](https:
 
 ### Installing LexOPS {-}
 
-The latest version of LexOPS can be installed as an R package with the following:
+LexOPS can be installed as an R package from CRAN:
 
 
 ``` r
-if (!require("pak")) install.packages("pak")
-pak::pkg_install("JackEdTaylor/LexOPS@*release")
+install.packages("LexOPS")
 ```
 
 ## The Shiny App
