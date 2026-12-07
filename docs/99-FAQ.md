@@ -29,4 +29,4 @@ Here is a summary of the possible options for the `match_null` argument:
 |specific condition (e.g. `"A1_B1"`) |The selected condition will be used as a match null for all generated items.                                                                                                                                                                                                                                                                                                                                                      |
 
 <br>
-The match null used for each generated item is stored as the `match_null` variable, in the wide and long formats of the output from the generate pipeline.
+The match null used for each generated item is stored as the `match_null` variable, in both the wide and long formats of the output from the generate pipeline.
