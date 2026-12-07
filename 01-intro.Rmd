@@ -54,9 +54,7 @@ LexOPS works can work with any list of features. If you are working with English
 LexOPS::lexops
 ```
 
-The first time you do this, you will be prompted to install the [`lexopsdata` package](https://github.com/JackEdTaylor/lexopsdata).
-
-For details on the variables included, see [https://github.com/JackEdTaylor/lexopsdata#dataset-description](https://github.com/JackEdTaylor/lexopsdata#dataset-description).
+The first time you do this, you will be prompted to install the [`lexopsdata` package](https://github.com/JackEdTaylor/lexopsdata). For details on the variables included, see the [`lexopsdata` description](https://github.com/JackEdTaylor/lexopsdata#dataset-description).
 
 Note that in addition to citing LexOPS, you should cite the sources for any materials you use.
 
