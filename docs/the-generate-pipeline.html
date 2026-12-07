@@ -709,45 +709,37 @@ Figure 2.2: The cumulative number of items generated per iteration.
 </div>
 <div id="custom-dataframes" class="section level2 hasAnchor" number="2.6">
 <h2><span class="header-section-number">2.6</span> Custom Dataframes<a href="the-generate-pipeline.html#custom-dataframes" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The <a href="introduction.html#the-lexops-dataset">lexops Dataset</a> has lots of useful features for English words, but it isn’t exhaustive, and is likely not useful for your purposes. The LexOPS functions will actually work with any dataframe, with words from any language. As an example, here’s how to generate a stimulus list of negative, neutral, and positive German words matched for length and frequency, based on the <a href="http://doi.org/10.3758/BRM.42.4.987">Leipzig Affective Norms for German (LANG) (Kanske &amp; Kotz, 2010)</a>. Note that the <code>set_options()</code> function is used to tell LexOPS that our column containing the strings is <code>"word"</code>, rather than the LexOPS default of <code>"string"</code>.</p>
-<pre><code>## Rows: 1000 Columns: 10
-## ── Column specification ────────────────────────────────────────────────────────
-## Delimiter: &quot;\t&quot;
-## chr (1): word
-## dbl (9): valence_mean, valence_sd, arousal_mean, arousal_sd, concreteness_me...
-## 
-## ℹ Use `spec()` to retrieve the full column specification for this data.
-## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+<p>The <a href="introduction.html#the-lexops-dataset">lexops Dataset</a> has lots of useful features for English words, but it isn’t exhaustive, and is likely not useful for your purposes. The LexOPS functions will actually work with any dataframe, with words from any language. As an example, here’s how to generate a stimulus list of abstract and concrete German words matched for length and frequency, from the <a href="http://doi.org/10.3758/BRM.42.4.987">Leipzig Affective Norms for German (LANG) (Kanske &amp; Kotz, 2010)</a>. Note that the <code>set_options()</code> function is used to tell LexOPS that our column containing the strings is <code>"word"</code>, rather than the LexOPS default of <code>"string"</code>.</p>
 <pre><code>## Generated 1/20 (5%). 1 total iterations, 1.00 success rate.
 Generated 2/20 (10%). 2 total iterations, 1.00 success rate.
 Generated 3/20 (15%). 4 total iterations, 0.75 success rate.
 Generated 4/20 (20%). 5 total iterations, 0.80 success rate.
 Generated 5/20 (25%). 6 total iterations, 0.83 success rate.
-Generated 6/20 (30%). 7 total iterations, 0.86 success rate.
-Generated 7/20 (35%). 8 total iterations, 0.88 success rate.
-Generated 8/20 (40%). 9 total iterations, 0.89 success rate.
-Generated 9/20 (45%). 10 total iterations, 0.90 success rate.
-Generated 10/20 (50%). 13 total iterations, 0.77 success rate.
-Generated 11/20 (55%). 14 total iterations, 0.79 success rate.
-Generated 12/20 (60%). 16 total iterations, 0.75 success rate.
-Generated 13/20 (65%). 19 total iterations, 0.68 success rate.
-Generated 14/20 (70%). 22 total iterations, 0.64 success rate.
-Generated 15/20 (75%). 23 total iterations, 0.65 success rate.
-Generated 16/20 (80%). 24 total iterations, 0.67 success rate.
-Generated 17/20 (85%). 25 total iterations, 0.68 success rate.
-Generated 18/20 (90%). 33 total iterations, 0.55 success rate.
-Generated 19/20 (95%). 39 total iterations, 0.49 success rate.
-Generated 20/20 (100%). 40 total iterations, 0.50 success rate.</code></pre>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="the-generate-pipeline.html#cb11-1" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
-<span id="cb11-2"><a href="the-generate-pipeline.html#cb11-2" tabindex="-1"></a>LANG <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;LANG_all_participants.tsv&quot;</span>)</span>
-<span id="cb11-3"><a href="the-generate-pipeline.html#cb11-3" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="the-generate-pipeline.html#cb11-4" tabindex="-1"></a>stim <span class="ot">&lt;-</span> LANG <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a href="the-generate-pipeline.html#cb11-5" tabindex="-1"></a>  <span class="fu">set_options</span>(<span class="at">id_col =</span> <span class="st">&quot;word&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a href="the-generate-pipeline.html#cb11-6" tabindex="-1"></a>  <span class="fu">split_by</span>(valence_mean, <span class="dv">1</span><span class="sc">:</span><span class="fl">3.5</span> <span class="sc">~</span> <span class="fl">4.75</span><span class="sc">:</span><span class="fl">5.25</span> <span class="sc">~</span> <span class="fl">6.5</span><span class="sc">:</span><span class="dv">9</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-7"><a href="the-generate-pipeline.html#cb11-7" tabindex="-1"></a>  <span class="fu">control_for</span>(number_of_letters, <span class="dv">0</span><span class="sc">:</span><span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-8"><a href="the-generate-pipeline.html#cb11-8" tabindex="-1"></a>  <span class="fu">control_for</span>(frequency, <span class="sc">-</span><span class="dv">1</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-9"><a href="the-generate-pipeline.html#cb11-9" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="dv">20</span>)</span></code></pre></div>
-<p>Here are the first five items generated for each condition:</p>
+Generated 6/20 (30%). 8 total iterations, 0.75 success rate.
+Generated 7/20 (35%). 9 total iterations, 0.78 success rate.
+Generated 8/20 (40%). 10 total iterations, 0.80 success rate.
+Generated 9/20 (45%). 11 total iterations, 0.82 success rate.
+Generated 10/20 (50%). 12 total iterations, 0.83 success rate.
+Generated 11/20 (55%). 13 total iterations, 0.85 success rate.
+Generated 12/20 (60%). 14 total iterations, 0.86 success rate.
+Generated 13/20 (65%). 15 total iterations, 0.87 success rate.
+Generated 14/20 (70%). 16 total iterations, 0.88 success rate.
+Generated 15/20 (75%). 17 total iterations, 0.88 success rate.
+Generated 16/20 (80%). 18 total iterations, 0.89 success rate.
+Generated 17/20 (85%). 19 total iterations, 0.89 success rate.
+Generated 18/20 (90%). 20 total iterations, 0.90 success rate.
+Generated 19/20 (95%). 21 total iterations, 0.90 success rate.
+Generated 20/20 (100%). 22 total iterations, 0.91 success rate.</code></pre>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="the-generate-pipeline.html#cb10-1" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb10-2"><a href="the-generate-pipeline.html#cb10-2" tabindex="-1"></a>LANG <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(<span class="st">&quot;LANG_all_participants.tsv&quot;</span>)</span>
+<span id="cb10-3"><a href="the-generate-pipeline.html#cb10-3" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="the-generate-pipeline.html#cb10-4" tabindex="-1"></a>stim <span class="ot">&lt;-</span> LANG <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="the-generate-pipeline.html#cb10-5" tabindex="-1"></a>  <span class="fu">set_options</span>(<span class="at">id_col =</span> <span class="st">&quot;word&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a href="the-generate-pipeline.html#cb10-6" tabindex="-1"></a>  <span class="fu">split_by</span>(concreteness_mean, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> <span class="sc">~</span> <span class="dv">6</span><span class="sc">:</span><span class="dv">7</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a href="the-generate-pipeline.html#cb10-7" tabindex="-1"></a>  <span class="fu">control_for</span>(number_of_letters, <span class="dv">0</span><span class="sc">:</span><span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a href="the-generate-pipeline.html#cb10-8" tabindex="-1"></a>  <span class="fu">control_for</span>(frequency, <span class="sc">-</span><span class="dv">1</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="the-generate-pipeline.html#cb10-9" tabindex="-1"></a>  <span class="fu">generate</span>(<span class="dv">20</span>)</span></code></pre></div>
+<p>Here are the selected items:</p>
 <div class="table">
 <table>
 <thead>
@@ -755,149 +747,128 @@ Generated 20/20 (100%). 40 total iterations, 0.50 success rate.</code></pre>
 <th align="right">item_nr</th>
 <th align="left">A1</th>
 <th align="left">A2</th>
-<th align="left">A3</th>
 <th align="left">match_null</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td align="right">1</td>
-<td align="left">Kollaps</td>
-<td align="left">Anfahrt</td>
-<td align="left">Träumer</td>
+<td align="left">Schulter</td>
+<td align="left">Gebrauch</td>
 <td align="left">A2</td>
 </tr>
 <tr class="even">
 <td align="right">2</td>
-<td align="left">Tötung</td>
-<td align="left">Plakat</td>
-<td align="left">Lachen</td>
-<td align="left">A2</td>
+<td align="left">Zettel</td>
+<td align="left">Detail</td>
+<td align="left">A1</td>
 </tr>
 <tr class="odd">
 <td align="right">3</td>
-<td align="left">Angst</td>
-<td align="left">Laden</td>
-<td align="left">Reise</td>
-<td align="left">A3</td>
+<td align="left">Nippel</td>
+<td align="left">Schiss</td>
+<td align="left">A1</td>
 </tr>
 <tr class="even">
 <td align="right">4</td>
-<td align="left">Bankrott</td>
-<td align="left">Schaufel</td>
-<td align="left">Klugheit</td>
-<td align="left">A1</td>
+<td align="left">Dackel</td>
+<td align="left">Lügner</td>
+<td align="left">A2</td>
 </tr>
 <tr class="odd">
 <td align="right">5</td>
-<td align="left">Folter</td>
-<td align="left">Ladung</td>
-<td align="left">Geburt</td>
-<td align="left">A1</td>
+<td align="left">Spiegel</td>
+<td align="left">Vorbild</td>
+<td align="left">A2</td>
 </tr>
 <tr class="even">
 <td align="right">6</td>
-<td align="left">Verlust</td>
-<td align="left">Flasche</td>
-<td align="left">Lächeln</td>
-<td align="left">A3</td>
+<td align="left">Stein</td>
+<td align="left">Feind</td>
+<td align="left">A2</td>
 </tr>
 <tr class="odd">
 <td align="right">7</td>
-<td align="left">Anschlag</td>
-<td align="left">Eintritt</td>
-<td align="left">Wahrheit</td>
-<td align="left">A3</td>
+<td align="left">Spritze</td>
+<td align="left">Kollaps</td>
+<td align="left">A2</td>
 </tr>
 <tr class="even">
 <td align="right">8</td>
-<td align="left">Leiche</td>
-<td align="left">Anwalt</td>
-<td align="left">Wunder</td>
-<td align="left">A3</td>
+<td align="left">Fass</td>
+<td align="left">Mief</td>
+<td align="left">A1</td>
 </tr>
 <tr class="odd">
 <td align="right">9</td>
-<td align="left">Schulden</td>
-<td align="left">Handlung</td>
-<td align="left">Frühling</td>
-<td align="left">A2</td>
+<td align="left">Bahn</td>
+<td align="left">Sieg</td>
+<td align="left">A1</td>
 </tr>
 <tr class="even">
 <td align="right">10</td>
-<td align="left">Täter</td>
-<td align="left">Monat</td>
-<td align="left">Engel</td>
-<td align="left">A2</td>
+<td align="left">Treppe</td>
+<td align="left">Scherz</td>
+<td align="left">A1</td>
 </tr>
 <tr class="odd">
 <td align="right">11</td>
-<td align="left">Schnösel</td>
-<td align="left">Schwuler</td>
-<td align="left">Liebster</td>
-<td align="left">A3</td>
+<td align="left">Dach</td>
+<td align="left">Nähe</td>
+<td align="left">A2</td>
 </tr>
 <tr class="even">
 <td align="right">12</td>
-<td align="left">Hass</td>
-<td align="left">Bote</td>
-<td align="left">Baby</td>
+<td align="left">Kirsche</td>
+<td align="left">Tröster</td>
 <td align="left">A1</td>
 </tr>
 <tr class="odd">
 <td align="right">13</td>
-<td align="left">Nazi</td>
-<td align="left">Sieb</td>
-<td align="left">Kuss</td>
+<td align="left">Glas</td>
+<td align="left">Witz</td>
 <td align="left">A1</td>
 </tr>
 <tr class="even">
 <td align="right">14</td>
-<td align="left">Eiter</td>
-<td align="left">Erbse</td>
-<td align="left">Spass</td>
-<td align="left">A1</td>
+<td align="left">Urne</td>
+<td align="left">Suff</td>
+<td align="left">A2</td>
 </tr>
 <tr class="odd">
 <td align="right">15</td>
-<td align="left">Feind</td>
-<td align="left">Tafel</td>
-<td align="left">Traum</td>
+<td align="left">Penis</td>
+<td align="left">Satan</td>
 <td align="left">A1</td>
 </tr>
 <tr class="even">
 <td align="right">16</td>
-<td align="left">Mörder</td>
-<td align="left">Anzahl</td>
-<td align="left">Charme</td>
-<td align="left">A3</td>
-</tr>
-<tr class="odd">
-<td align="right">17</td>
-<td align="left">Verrat</td>
-<td align="left">Treppe</td>
-<td align="left">Urlaub</td>
-<td align="left">A2</td>
-</tr>
-<tr class="even">
-<td align="right">18</td>
-<td align="left">Trennung</td>
-<td align="left">Auskunft</td>
-<td align="left">Freiheit</td>
+<td align="left">Zecke</td>
+<td align="left">Stunk</td>
 <td align="left">A1</td>
 </tr>
 <tr class="odd">
+<td align="right">17</td>
+<td align="left">Pendel</td>
+<td align="left">Grazie</td>
+<td align="left">A1</td>
+</tr>
+<tr class="even">
+<td align="right">18</td>
+<td align="left">Kabel</td>
+<td align="left">Glanz</td>
+<td align="left">A2</td>
+</tr>
+<tr class="odd">
 <td align="right">19</td>
-<td align="left">Schläger</td>
-<td align="left">Gebrauch</td>
-<td align="left">Weisheit</td>
+<td align="left">Balken</td>
+<td align="left">Trumpf</td>
 <td align="left">A2</td>
 </tr>
 <tr class="even">
 <td align="right">20</td>
-<td align="left">Killer</td>
-<td align="left">Stapel</td>
-<td align="left">Schatz</td>
+<td align="left">Kreide</td>
+<td align="left">Akzent</td>
 <td align="left">A2</td>
 </tr>
 </tbody>
