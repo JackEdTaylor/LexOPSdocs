@@ -55,21 +55,14 @@ but it is much faster and more reliable to run it locally with the
 
 ## The lexops Dataset
 
-LexOPS works can work with any list of features. If you are working with English words, the lexops dataset may be useful. The lexops dataset contains some features for English words that I've found useful in the past. You can install the lexops dataset with:
-
-
-``` r
-pak::pkg_install("JackEdTaylor/lexopsdata@*release")
-```
-
-Once the `lexopsdata` package has been installed, you can call it with:
+LexOPS works can work with any list of features. If you are working with English words, the lexops dataset may be useful. The lexops dataset contains some features for English words that I've found useful in the past. The lexops dataset can be called with `LexOPS::lexops`:
 
 
 ``` r
 LexOPS::lexops
 ```
 
-For details on the variables included, see [https://github.com/JackEdTaylor/lexopsdata#dataset-description](https://github.com/JackEdTaylor/lexopsdata#dataset-description).
+The first time you do this, you will be prompted to install the [`lexopsdata` package](https://github.com/JackEdTaylor/lexopsdata). For details on the variables included, see the [`lexopsdata` description](https://github.com/JackEdTaylor/lexopsdata#dataset-description).
 
 Note that in addition to citing LexOPS, you should cite the sources for any materials you use.
 

@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>1 Introduction | LexOPS Walkthrough</title>
   <meta name="description" content="An introduction to the LexOPS package and how to use it." />
-  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="1 Introduction | LexOPS Walkthrough" />
   <meta property="og:type" content="book" />
@@ -23,7 +23,7 @@
 <meta name="author" content="Jack E. Taylor" />
 
 
-<meta name="date" content="2026-12-02" />
+<meta name="date" content="2026-12-07" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -281,11 +281,9 @@ but it is much faster and more reliable to run it locally with the
 </div>
 <div id="the-lexops-dataset" class="section level2 hasAnchor" number="1.4">
 <h2><span class="header-section-number">1.4</span> The lexops Dataset<a href="introduction.html#the-lexops-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>LexOPS works can work with any list of features. If you are working with English words, the lexops dataset may be useful. The lexops dataset contains some features for English words that I’ve found useful in the past. You can install the lexops dataset with:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="introduction.html#cb3-1" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pkg_install</span>(<span class="st">&quot;JackEdTaylor/lexopsdata@*release&quot;</span>)</span></code></pre></div>
-<p>Once the <code>lexopsdata</code> package has been installed, you can call it with:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="introduction.html#cb4-1" tabindex="-1"></a>LexOPS<span class="sc">::</span>lexops</span></code></pre></div>
-<p>For details on the variables included, see <a href="https://github.com/JackEdTaylor/lexopsdata#dataset-description">https://github.com/JackEdTaylor/lexopsdata#dataset-description</a>.</p>
+<p>LexOPS works can work with any list of features. If you are working with English words, the lexops dataset may be useful. The lexops dataset contains some features for English words that I’ve found useful in the past. The lexops dataset can be called with <code>LexOPS::lexops</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="introduction.html#cb3-1" tabindex="-1"></a>LexOPS<span class="sc">::</span>lexops</span></code></pre></div>
+<p>The first time you do this, you will be prompted to install the <a href="https://github.com/JackEdTaylor/lexopsdata"><code>lexopsdata</code> package</a>. For details on the variables included, see the <a href="https://github.com/JackEdTaylor/lexopsdata#dataset-description"><code>lexopsdata</code> description</a>.</p>
 <p>Note that in addition to citing LexOPS, you should cite the sources for any materials you use.</p>
 </div>
 <div id="using-other-datasets" class="section level2 hasAnchor" number="1.5">
