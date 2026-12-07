@@ -168,32 +168,31 @@ This shows a characteristic levelling-off; iterations become increasingly less l
 
 The [lexops Dataset](introduction.html#the-lexops-dataset) has lots of useful features for English words, but it isn't exhaustive, and is likely not useful for your purposes. The LexOPS functions will actually work with any dataframe, with words from any language. As an example, here's how to generate a stimulus list of abstract and concrete German words matched for length and frequency, from the [Leipzig Affective Norms for German (LANG) (Kanske & Kotz, 2010)](http://doi.org/10.3758/BRM.42.4.987). Note that the `set_options()` function is used to tell LexOPS that our column containing the strings is `"word"`, rather than the LexOPS default of `"string"`.
 
-```{r, echo=FALSE, message=FALSE}
-library(readr)
-
-LANG <- read_tsv(file.path("data", "LANG_all_participants.tsv"))
-
-stim <- LANG |>
-  set_options(id_col = "word") |>
-  split_by(concreteness_mean, 1:2 ~ 6:7) |>
-  control_for(number_of_letters, 0:0) |>
-  control_for(frequency, -1:1) |>
-  generate(20)
-```
-
 ```{r, eval=FALSE}
 library(readr)
 LANG <- read_tsv("LANG_all_participants.tsv")
 
 stim <- LANG |>
   set_options(id_col = "word") |>
-  split_by(concreteness_mean, 1:2 ~ 6:7) |>
+  split_by(concreteness_mean, 1:2.5 ~ 7.5:9) |>
   control_for(number_of_letters, 0:0) |>
   control_for(frequency, -1:1) |>
   generate(20)
 ```
 
-Here are the selected items:
+```{r, echo=FALSE, message=FALSE, results='hide'}
+library(readr)
+LANG <- read_tsv(file.path("data", "LANG_all_participants.tsv"))
+
+stim <- LANG |>
+  set_options(id_col = "word") |>
+  split_by(concreteness_mean, 1:2.5 ~ 7.5:9) |>
+  control_for(number_of_letters, 0:0) |>
+  control_for(frequency, -1:1) |>
+  generate(20)
+```
+
+Here are the selected items in `stim`:
 
 \small
 ```{r, class='table', echo=FALSE}

@@ -222,50 +222,47 @@ This shows a characteristic levelling-off; iterations become increasingly less l
 The [lexops Dataset](introduction.html#the-lexops-dataset) has lots of useful features for English words, but it isn't exhaustive, and is likely not useful for your purposes. The LexOPS functions will actually work with any dataframe, with words from any language. As an example, here's how to generate a stimulus list of abstract and concrete German words matched for length and frequency, from the [Leipzig Affective Norms for German (LANG) (Kanske & Kotz, 2010)](http://doi.org/10.3758/BRM.42.4.987). Note that the `set_options()` function is used to tell LexOPS that our column containing the strings is `"word"`, rather than the LexOPS default of `"string"`.
 
 
-```
-## Generated 1/20 (5%). 1 total iterations, 1.00 success rate.Generated 2/20 (10%). 2 total iterations, 1.00 success rate.Generated 3/20 (15%). 4 total iterations, 0.75 success rate.Generated 4/20 (20%). 5 total iterations, 0.80 success rate.Generated 5/20 (25%). 6 total iterations, 0.83 success rate.Generated 6/20 (30%). 8 total iterations, 0.75 success rate.Generated 7/20 (35%). 9 total iterations, 0.78 success rate.Generated 8/20 (40%). 10 total iterations, 0.80 success rate.Generated 9/20 (45%). 11 total iterations, 0.82 success rate.Generated 10/20 (50%). 12 total iterations, 0.83 success rate.Generated 11/20 (55%). 13 total iterations, 0.85 success rate.Generated 12/20 (60%). 14 total iterations, 0.86 success rate.Generated 13/20 (65%). 15 total iterations, 0.87 success rate.Generated 14/20 (70%). 16 total iterations, 0.88 success rate.Generated 15/20 (75%). 17 total iterations, 0.88 success rate.Generated 16/20 (80%). 18 total iterations, 0.89 success rate.Generated 17/20 (85%). 19 total iterations, 0.89 success rate.Generated 18/20 (90%). 20 total iterations, 0.90 success rate.Generated 19/20 (95%). 21 total iterations, 0.90 success rate.Generated 20/20 (100%). 22 total iterations, 0.91 success rate.
-```
-
-
 ``` r
 library(readr)
 LANG <- read_tsv("LANG_all_participants.tsv")
 
 stim <- LANG |>
   set_options(id_col = "word") |>
-  split_by(concreteness_mean, 1:2 ~ 6:7) |>
+  split_by(concreteness_mean, 1:2.5 ~ 7.5:9) |>
   control_for(number_of_letters, 0:0) |>
   control_for(frequency, -1:1) |>
   generate(20)
 ```
 
-Here are the selected items:
+
+
+Here are the selected items in `stim`:
 
 \small
 <div class = 'table'>
 
 | item_nr|A1       |A2       |match_null |
 |-------:|:--------|:--------|:----------|
-|       1|Schulter |Gebrauch |A2         |
-|       2|Zettel   |Detail   |A1         |
-|       3|Nippel   |Schiss   |A1         |
-|       4|Dackel   |Lügner   |A2         |
-|       5|Spiegel  |Vorbild  |A2         |
-|       6|Stein    |Feind    |A2         |
-|       7|Spritze  |Kollaps  |A2         |
-|       8|Fass     |Mief     |A1         |
-|       9|Bahn     |Sieg     |A1         |
-|      10|Treppe   |Scherz   |A1         |
-|      11|Dach     |Nähe     |A2         |
-|      12|Kirsche  |Tröster  |A1         |
-|      13|Glas     |Witz     |A1         |
-|      14|Urne     |Suff     |A2         |
-|      15|Penis    |Satan    |A1         |
-|      16|Zecke    |Stunk    |A1         |
-|      17|Pendel   |Grazie   |A1         |
-|      18|Kabel    |Glanz    |A2         |
-|      19|Balken   |Trumpf   |A2         |
-|      20|Kreide   |Akzent   |A2         |
+|       1|Hotel    |Kunst    |A2         |
+|       2|Mehl     |Hass     |A1         |
+|       3|Sauna    |Sünde    |A1         |
+|       4|Stahl    |Treue    |A2         |
+|       5|Metall   |Ehrung   |A2         |
+|       6|Fenster  |Frieden  |A2         |
+|       7|Kabel    |Ärger    |A2         |
+|       8|Eiche    |Magie    |A1         |
+|       9|Stamm    |Sucht    |A1         |
+|      10|Laub     |Ekel     |A1         |
+|      11|Stuhl    |Rache    |A2         |
+|      12|Gebüsch  |Abscheu  |A1         |
+|      13|Sarg     |Gier     |A1         |
+|      14|Korken   |Mystik   |A2         |
+|      15|Hemd     |Elan     |A1         |
+|      16|Schnee   |Talent   |A1         |
+|      17|Flinte   |Horror   |A1         |
+|      18|Schinken |Dummheit |A2         |
+|      19|Schlaufe |Geilheit |A2         |
+|      20|Junge    |Glück    |A2         |
 
 </div>
 \normalsize
