@@ -222,9 +222,25 @@ This shows a characteristic levelling-off; iterations become increasingly less l
 The [lexops Dataset](introduction.html#the-lexops-dataset) has lots of useful features for English words, but it isn't exhaustive, and is likely not useful for your purposes. The LexOPS functions will actually work with any dataframe, with words from any language. As an example, here's how to generate a stimulus list of negative, neutral, and positive German words matched for length and frequency, based on the [Leipzig Affective Norms for German (LANG) (Kanske & Kotz, 2010)](http://doi.org/10.3758/BRM.42.4.987). Note that the `set_options()` function is used to tell LexOPS that our column containing the strings is `"word"`, rather than the LexOPS default of `"string"`.
 
 
+```
+## Rows: 1000 Columns: 10
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: "\t"
+## chr (1): word
+## dbl (9): valence_mean, valence_sd, arousal_mean, arousal_sd, concreteness_me...
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
+```
+
+```
+## Generated 1/20 (5%). 1 total iterations, 1.00 success rate.Generated 2/20 (10%). 2 total iterations, 1.00 success rate.Generated 3/20 (15%). 4 total iterations, 0.75 success rate.Generated 4/20 (20%). 5 total iterations, 0.80 success rate.Generated 5/20 (25%). 6 total iterations, 0.83 success rate.Generated 6/20 (30%). 7 total iterations, 0.86 success rate.Generated 7/20 (35%). 8 total iterations, 0.88 success rate.Generated 8/20 (40%). 9 total iterations, 0.89 success rate.Generated 9/20 (45%). 10 total iterations, 0.90 success rate.Generated 10/20 (50%). 13 total iterations, 0.77 success rate.Generated 11/20 (55%). 14 total iterations, 0.79 success rate.Generated 12/20 (60%). 16 total iterations, 0.75 success rate.Generated 13/20 (65%). 19 total iterations, 0.68 success rate.Generated 14/20 (70%). 22 total iterations, 0.64 success rate.Generated 15/20 (75%). 23 total iterations, 0.65 success rate.Generated 16/20 (80%). 24 total iterations, 0.67 success rate.Generated 17/20 (85%). 25 total iterations, 0.68 success rate.Generated 18/20 (90%). 33 total iterations, 0.55 success rate.Generated 19/20 (95%). 39 total iterations, 0.49 success rate.Generated 20/20 (100%). 40 total iterations, 0.50 success rate.
+```
+
+
 ``` r
 library(readr)
-LANG <- read_csv("kanske_kotz_2010.csv", locale=locale(encoding = "latin1"))
+LANG <- read_tsv("LANG_all_participants.tsv")
 
 stim <- LANG |>
   set_options(id_col = "word") |>
@@ -239,13 +255,28 @@ Here are the first five items generated for each condition:
 \small
 <div class = 'table'>
 
-| item_nr|A1     |A2     |A3     |match_null |
-|-------:|:------|:------|:------|:----------|
-|       1|hetze  |blase  |flirt  |A2         |
-|       2|bombe  |stamm  |komik  |A3         |
-|       3|pein   |seil   |kuss   |A1         |
-|       4|ärger  |stein  |humor  |A3         |
-|       5|terror |lehrer |gefühl |A1         |
+| item_nr|A1       |A2       |A3       |match_null |
+|-------:|:--------|:--------|:--------|:----------|
+|       1|Kollaps  |Anfahrt  |Träumer  |A2         |
+|       2|Tötung   |Plakat   |Lachen   |A2         |
+|       3|Angst    |Laden    |Reise    |A3         |
+|       4|Bankrott |Schaufel |Klugheit |A1         |
+|       5|Folter   |Ladung   |Geburt   |A1         |
+|       6|Verlust  |Flasche  |Lächeln  |A3         |
+|       7|Anschlag |Eintritt |Wahrheit |A3         |
+|       8|Leiche   |Anwalt   |Wunder   |A3         |
+|       9|Schulden |Handlung |Frühling |A2         |
+|      10|Täter    |Monat    |Engel    |A2         |
+|      11|Schnösel |Schwuler |Liebster |A3         |
+|      12|Hass     |Bote     |Baby     |A1         |
+|      13|Nazi     |Sieb     |Kuss     |A1         |
+|      14|Eiter    |Erbse    |Spass    |A1         |
+|      15|Feind    |Tafel    |Traum    |A1         |
+|      16|Mörder   |Anzahl   |Charme   |A3         |
+|      17|Verrat   |Treppe   |Urlaub   |A2         |
+|      18|Trennung |Auskunft |Freiheit |A1         |
+|      19|Schläger |Gebrauch |Weisheit |A2         |
+|      20|Killer   |Stapel   |Schatz   |A2         |
 
 </div>
 \normalsize
